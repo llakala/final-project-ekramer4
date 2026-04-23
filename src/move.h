@@ -7,12 +7,16 @@ using type::Type, std::string;
 
 class Move {
 public:
-  Move(string moveName, int moveAttack, Type moveType);
+  Move(string name, int power, Type type, bool special);
+  string getName();
+  int getPower();
   Type getType();
+  bool isSpecial();
 
 private:
   string name;
-  int attackPower;
+  int power;
   Type type;
+  bool special;
 };
 #endif

@@ -5,22 +5,25 @@
 
 class Pokemon {
 public:
-  Pokemon(string name, int hp, int attack, int defense, int specialAttack, int specialDefense, int speed,
-          vector<Type> types, vector<Move> moves);
   Pokemon(string name, vector<Type> types, vector<Move> moves);
 
-  double getMoveEffectiveness(Move move, Pokemon other);
+  int getHP();
+  void makeMove(Move move, Pokemon &other);
 
 private:
-  string name;
-  int hp;
-  int attack;
-  int defense;
-  int specialAttack;
-  int specialDefense;
-  int speed;
+  // Constants for now
+  int hp = 100;
+  int attack = 100;
+  int defense = 100;
+  int specialAttack = 100;
+  int specialDefense = 100;
+  int speed = 100;
+  int level = 50;
 
+  string name;
   vector<Type> types;
   vector<Move> moves;
+
+  void takeDamage(int damage);
 };
 #endif

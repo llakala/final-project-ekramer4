@@ -34,7 +34,7 @@ bool isAnyOf(Type desiredType, vector<Type> types);
 //
 // NOTES: To scale how multiple types work, loop over all the types of the pokemon being attacked, and update the
 // modifier as you go.
-double getTypeEffectiveness(Type attacking, Type defending);
+double getEffectiveness(Type attacking, Type defending);
 } // namespace type
 
 #endif
