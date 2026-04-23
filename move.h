@@ -1,13 +1,22 @@
 #ifndef POKEMON_MOVE_H
 #define POKEMON_MOVE_H
 
-#include "type.h"
-#include <vector>
+#include "type.cpp"
+#include <string>
+using std::string;
+
 
 class Move {
-  int attackPower;
+public:
+  Move(string moveName, int moveAttack, Type moveType)
+      : name(moveName), attackPower(moveAttack), type(moveType) {}
+  Type getType() {
+    return type;
+  }
 
-  int numTypes;
+private:
+  string name;
+  int attackPower;
   Type type;
 };
 #endif

@@ -1,7 +1,9 @@
 #ifndef POKEMON_TYPE_H
 #define POKEMON_TYPE_H
-#include <array>
+
 #include <vector>
+using std::vector;
+
 enum Type {
   Normal,
   Fire,
@@ -23,7 +25,7 @@ enum Type {
   Fairy
 };
 
-bool isAnyOf(Type desiredType, std::vector<Type> types) {
+bool isAnyOf(Type desiredType, vector<Type> types) {
   for (Type &type : types) {
     if (type == desiredType) {
       return true;
@@ -37,7 +39,7 @@ bool isAnyOf(Type desiredType, std::vector<Type> types) {
 //
 // NOTES: To scale how multiple types work, loop over all the types of the pokemon being attacked, and update the
 // modifier as you go.
-double getEffectiveness(Type attacking, Type defending) {
+double getTypeEffectiveness(Type attacking, Type defending) {
   double neutral = 1.0;
   double superEffective = 2.0;
   double notVeryEffective = 0.5;
