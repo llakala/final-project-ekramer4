@@ -1,31 +1,7 @@
-#ifndef POKEMON_TYPE_H
-#define POKEMON_TYPE_H
+#include "type.h"
+using namespace type;
 
-#include <vector>
-using std::vector;
-
-enum Type {
-  Normal,
-  Fire,
-  Water,
-  Electric,
-  Grass,
-  Ice,
-  Fighting,
-  Poison,
-  Ground,
-  Flying,
-  Psychic,
-  Bug,
-  Rock,
-  Ghost,
-  Dragon,
-  Dark,
-  Steel,
-  Fairy
-};
-
-bool isAnyOf(Type desiredType, vector<Type> types) {
+bool type::isAnyOf(type::Type desiredType, vector<Type> types) {
   for (Type &type : types) {
     if (type == desiredType) {
       return true;
@@ -39,7 +15,7 @@ bool isAnyOf(Type desiredType, vector<Type> types) {
 //
 // NOTES: To scale how multiple types work, loop over all the types of the pokemon being attacked, and update the
 // modifier as you go.
-double getTypeEffectiveness(Type attacking, Type defending) {
+double type::getTypeEffectiveness(Type attacking, Type defending) {
   double neutral = 1.0;
   double superEffective = 2.0;
   double notVeryEffective = 0.5;
@@ -188,4 +164,3 @@ double getTypeEffectiveness(Type attacking, Type defending) {
   }
   return neutral;
 }
-#endif
