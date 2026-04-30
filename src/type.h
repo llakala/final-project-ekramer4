@@ -1,8 +1,9 @@
 #ifndef POKEMON_TYPE_H
 #define POKEMON_TYPE_H
 
+#include <string>
 #include <vector>
-using std::vector;
+using std::vector, std::string;
 
 namespace type {
 
@@ -26,6 +27,9 @@ enum Type {
   Steel,
   Fairy
 };
+
+Type createType(string typeName);
+string typeToString(Type type);
 
 bool isAnyOf(Type desiredType, vector<Type> types);
 

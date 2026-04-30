@@ -6,9 +6,11 @@
 class Pokemon {
 public:
   Pokemon(string name, vector<Type> types, vector<Move> moves);
+  Pokemon(string filepath);
 
   int getHP();
   void makeMove(Move move, Pokemon &other);
+  friend ostream &operator<<(ostream &outs, const Pokemon &pokemon);
 
 private:
   // Constants for now

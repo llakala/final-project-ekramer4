@@ -1,4 +1,90 @@
 #include "type.h"
+#include <stdexcept>
+
+string type::typeToString(Type type) {
+  switch (type) {
+  case Normal:
+    return "Normal";
+  case Fire:
+    return "Fire";
+  case Water:
+    return "Water";
+  case Electric:
+    return "Electric";
+  case Grass:
+    return "Grass";
+  case Ice:
+    return "Ice";
+  case Fighting:
+    return "Fighting";
+  case Poison:
+    return "Poison";
+  case Ground:
+    return "Ground";
+  case Flying:
+    return "Flying";
+  case Psychic:
+    return "Psychic";
+  case Bug:
+    return "Bug";
+  case Rock:
+    return "Rock";
+  case Ghost:
+    return "Ghost";
+  case Dragon:
+    return "Dragon";
+  case Dark:
+    return "Dark";
+  case Steel:
+    return "Steel";
+  case Fairy:
+    return "Fairy";
+  }
+  return "Impossible case";
+}
+
+type::Type type::createType(string typeName) {
+  if (typeName == "Normal") {
+    return Normal;
+  } else if (typeName == "Fire") {
+    return Fire;
+  } else if (typeName == "Water") {
+    return Water;
+  } else if (typeName == "Electric") {
+    return Electric;
+  } else if (typeName == "Grass") {
+    return Grass;
+  } else if (typeName == "Ice") {
+    return Ice;
+  } else if (typeName == "Fighting") {
+    return Fighting;
+  } else if (typeName == "Poison") {
+    return Poison;
+  } else if (typeName == "Ground") {
+    return Ground;
+  } else if (typeName == "Flying") {
+    return Flying;
+  } else if (typeName == "Psychic") {
+    return Psychic;
+  } else if (typeName == "Bug") {
+    return Bug;
+  } else if (typeName == "Rock") {
+    return Rock;
+  } else if (typeName == "Ghost") {
+    return Ghost;
+  } else if (typeName == "Dragon") {
+    return Dragon;
+  } else if (typeName == "Dark") {
+    return Dark;
+  } else if (typeName == "Steel") {
+    return Steel;
+  } else if (typeName == "Fairy") {
+    return Fairy;
+  } else {
+    string error = "Type name '" + typeName + "' wasn't a valid type.";
+    throw std::runtime_error(error);
+  }
+}
 
 bool type::isAnyOf(type::Type desiredType, vector<Type> types) {
   for (Type &type : types) {

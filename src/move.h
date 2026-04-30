@@ -3,15 +3,16 @@
 
 #include "type.h"
 #include <string>
-using type::Type, std::string;
+using type::Type, std::string, std::ostream;
 
 class Move {
 public:
-  Move(string name, int power, Type type, bool special);
+  Move(string name, Type type, int power, bool special);
   string getName();
-  int getPower();
   Type getType();
+  int getPower();
   bool isSpecial();
+  friend ostream &operator<<(ostream &outs, const Move &move);
 
 private:
   string name;
