@@ -8,7 +8,7 @@ using type::Type, std::string, std::ostream;
 class Move {
 public:
   Move(string name, Type type, int power, bool special);
-  string getName();
+  string getName() const;
   Type getType();
   int getPower();
   bool isSpecial();

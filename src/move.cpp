@@ -19,7 +19,7 @@ int Move::getPower() {
 Type Move::getType() {
   return type;
 }
-string Move::getName() {
+string Move::getName() const {
   return name;
 }
 bool Move::isSpecial() {

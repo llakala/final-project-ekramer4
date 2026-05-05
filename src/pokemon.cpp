@@ -1,9 +1,13 @@
 #include "pokemon.h"
+#include "type.h"
 #include <fstream>
-using std::endl, std::ifstream, std::stringstream;
+#include <iomanip>
+#include <iostream>
+#include <string>
+using std::endl, std::ifstream, std::stringstream, std::left;
+using std::to_string;
 
-Pokemon::Pokemon(string name, vector<Type> types, vector<Move> moves)
-    : name(name), types(types), moves(moves) {};
+Pokemon::Pokemon(string name, vector<Type> types, vector<Move> moves) : name(name), types(types), moves(moves) {};
 Pokemon::Pokemon(string filename) {
   ifstream file(filename);
   char newline = '\n';
@@ -18,7 +22,7 @@ Pokemon::Pokemon(string filename) {
   string typeName;
   file >> numTypes;
   file.get(); // Consume newline
-  for(int i = 0; i < numTypes; i++) {
+  for (int i = 0; i < numTypes; i++) {
     getline(file, typeName);
     types.push_back(type::createType(typeName));
   }
@@ -31,7 +35,7 @@ Pokemon::Pokemon(string filename) {
   bool isSpecial;
   file >> numMoves;
   file.get(); // Consume newline
-  for(int i = 0; i < numMoves; i++) {
+  for (int i = 0; i < numMoves; i++) {
     getline(file, moveName);
     getline(file, moveTypeName);
     moveType = type::createType(moveTypeName);
@@ -41,8 +45,8 @@ Pokemon::Pokemon(string filename) {
     moves.push_back(Move(moveName, moveType, movePower, isSpecial));
   }
 
-  file >> level;
-  file >> hp;
+  file >> totalHP;
+  currentHP = totalHP;
   file >> attack;
   file >> defense;
   file >> specialAttack;
@@ -52,47 +56,38 @@ Pokemon::Pokemon(string filename) {
   file.close();
 };
 
-ostream &operator<<(ostream &outs, const Pokemon &pokemon) {
-  outs << "Name: " << pokemon.name << endl;
-  outs << "Level: " << pokemon.level << endl;
-  outs << "Type:";
-  for (Type type : pokemon.types) {
-    outs << " " << type::typeToString(type);
-  }
-  outs << endl << endl;
-  outs << "HP: " << pokemon.hp << endl;
-  outs << "Attack: " << pokemon.attack << endl;
-  outs << "Defense: " << pokemon.defense << endl;
-  outs << "Special Attack: " << pokemon.specialAttack << endl;
-  outs << "Special Defense: " << pokemon.specialDefense << endl;
-  outs << "Speed: " << pokemon.speed << endl;
-  for (int i = 0; i < pokemon.moves.size(); i++) {
-    outs << endl;
-    outs << "Move " << i+1 << ":" << endl;
-    outs << pokemon.moves[i];
-  }
-  return outs;
+int Pokemon::getCurrentHP() {
+  return currentHP;
 }
 
-void Pokemon::takeDamage(int damage) {
-  hp = std::max(0, hp - damage);
+int Pokemon::getTotalHP() {
+  return totalHP;
 }
 
-int Pokemon::getHP() {
-  return hp;
+string Pokemon::getName() {
+  return name;
 }
 
-void Pokemon::makeMove(Move move, Pokemon &other) {
+vector<Move> Pokemon::getMoves() {
+  return moves;
+}
+
+bool Pokemon::takeDamage(int damage) {
+  currentHP = std::max(0, currentHP - damage);
+  return currentHP == 0;
+}
+
+bool Pokemon::makeMove(Move move, Pokemon &target, int &damage) {
   // Calculate type effectiveness bonus
   Type moveType = move.getType();
   double typeMultiplier = 1.0;
-  for (Type otherType : other.types) {
+  for (Type otherType : target.types) {
     typeMultiplier *= type::getEffectiveness(moveType, otherType);
   }
 
   // Calculate stab bonus
   double stabMultiplier = 1.0;
-  if (type::isAnyOf(move.getType(), other.types)) {
+  if (type::isAnyOf(move.getType(), target.types)) {
     stabMultiplier = 1.5;
   }
 
@@ -100,17 +95,54 @@ void Pokemon::makeMove(Move move, Pokemon &other) {
   int relevantDefense;
   if (move.isSpecial()) {
     relevantAttack = this->specialAttack;
-    relevantDefense = other.specialDefense;
+    relevantDefense = target.specialDefense;
   } else {
     relevantAttack = this->attack;
-    relevantDefense = other.defense;
+    relevantDefense = target.defense;
   }
 
-  double damage = 2 * level;
+  damage = 2 * level;
   damage = damage / 5 + 2;
   damage = damage * move.getPower() * attack / defense;
   damage = damage / 50 + 2;
   damage = damage * stabMultiplier * typeMultiplier;
 
-  other.takeDamage(int(damage));
+  return target.takeDamage(int(damage));
+}
+
+template <typename T>
+concept Streamable = requires(std::ostream os, T value) {
+  { os << value };
+};
+
+void printField(ostream &outs, string key, Streamable auto value) {
+  int keyWidth = 17;
+  outs << left << std::setw(keyWidth) << key << value << endl;
+}
+
+ostream &operator<<(ostream &outs, const Pokemon &pokemon) {
+  printField(outs, "Name", pokemon.name);
+
+  string types;
+  for (int i = 0; i < pokemon.types.size(); i++) {
+    if (i != 0) {
+      types = types + " / ";
+    }
+    types = types + type::typeToString(pokemon.types[i]);
+  }
+
+  printField(outs, "HP", to_string(pokemon.currentHP) + "/" + to_string(pokemon.totalHP));
+  printField(outs, "Type", types);
+  printField(outs, "Attack", pokemon.attack);
+  printField(outs, "Defense", pokemon.defense);
+  printField(outs, "Special Attack", pokemon.specialAttack);
+  printField(outs, "Special Defense", pokemon.specialDefense);
+  printField(outs, "Speed", pokemon.speed);
+
+  int numMoves = pokemon.moves.size();
+  for (int i = 0; i < numMoves; i++) {
+    Move move = pokemon.moves[i];
+    printField(outs, "Move " + to_string(i + 1), move.getName());
+  }
+  return outs;
 }
